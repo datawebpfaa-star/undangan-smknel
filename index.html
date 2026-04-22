@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Farewell Party</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Background */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #1a1a1a, #000);
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    padding: 40px 20px;
+    animation: fadeIn 2s ease;
+}
+
+/* Title */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+.gold {
+    color: gold;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Card */
+.card {
+    border: 1px solid gold;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: gold;
+    color: black;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* Countdown */
+.countdown {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* Icon */
+.icon {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+    <p>YOU ARE INVITED TO</p>
+    <h1>EMPLOYEE</h1>
+    <h1>FAREWELL</h1>
+    <h2 class="gold">Party</h2>
+    <h2>INVICTOS</h2>
+
+    <div class="card">
+        <h2>KAMIS</h2>
+        <h1 class="gold">30</h1>
+        <h2>APRIL 2026</h2>
+
+        <div class="countdown" id="countdown"></div>
+    </div>
+
+    <p>TO:</p>
+    <h3>ALUMNI SMKN 1 ENAM LINGKUNG & UMUM</h3>
+
+    <div class="card">
+        <p class="icon">📍 SMKN 1 ENAM LINGKUNG</p>
+        <p class="icon">⏰ 10.00 - 18.00 WIB</p>
+
+        <!-- Tombol Maps -->
+        <a class="btn" 
+           href="https://www.google.com/maps/search/?api=1&query=SMKN+1+Enam+Lingkung" 
+           target="_blank">
+           Buka Lokasi
+        </a>
+    </div>
+
+</div>
+
+<!-- Script Countdown -->
+<script>
+const targetDate = new Date("April 30, 2026 10:00:00").getTime();
+
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdown.innerHTML = d + " Hari " + h + " Jam " + m + " Menit " + s + " Detik";
+
+}, 1000);
+</script>
+
+</body>
+</html>
